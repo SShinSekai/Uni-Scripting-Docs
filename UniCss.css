@@ -23,15 +23,6 @@ p {
     font-size: 16px;
 }
 
-p,
-li,
-td,
-th,
-code {
-    overflow-wrap: anywhere;
-    max-width: 100%;
-}
-
 .Link {
     color :#3ee2c7;
     transition: 0.8;
@@ -42,13 +33,17 @@ code {
 }
 
 code {
-    background: #000;
+    background: #0e0029;
     border-radius: 4px;
-    border: 0.01px solid #ffffff42;
-    max-width: fit-content;
-    padding: 6px;
+    border: 0.01px solid #333c77;
+    padding: 4px;
     display: block;
-    margin-top: 8px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+    width: 40%;
+
+    /*text*/
+    font-size:large;
 }
 
 .QuickRef {
@@ -157,6 +152,31 @@ ul b{
     #145364);
 }
 
+uni-vector {
+    display: inline-flex;
+    flex-direction: row; 
+    gap: 10px; 
+    background: linear-gradient(to top,#290087,#391f75);
+    border:2px solid #4d3899;
+    border-radius: 6px;
+    max-width: 1000;
+
+    /*Text*/
+    text-align: left;
+    font-size: large;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+
+uni-vector p:nth-child(1) {
+    color:#c73131
+}
+uni-vector p:nth-child(2) {
+    color:#31c738
+}
+uni-vector p:nth-child(3) {
+    color:#3160c7
+}
 .sidebar {
     transition: 0.3s ease;
     width: 250px;
@@ -166,7 +186,6 @@ ul b{
     top:0;
     border-right: 2px solid #2c1c4252;
 }
-
 .sidebar-closed {
     width: 0;
     padding: 0;

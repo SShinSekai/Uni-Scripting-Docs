@@ -3,6 +3,9 @@
     <head>
         <title>Uni Craft Scripting Documentation</title>
         <link rel="stylesheet" href="UniCss.css">
+        <link rel="icon" type="image/png" href="icon/favicon.png">
+        <link rel="icon" type="image/x-icon" href="icon/favicon.ico">
+        <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
         <meta name="google-site-verification" content="dPVKGYm0wZL6vBrs7-7dsynmpDjK1HGQbOKIFC1r7Tg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="Unofficial community documentation for Uni craft your world scripting, including API properties, commands, events, variables, vectors, arrays, and expressions.">
@@ -154,10 +157,50 @@
                  <h3>•Variable•</h3>
                  <button onclick="show('variables')"><img src="icon/Variable.png" class="ButtonSIcon">Variables</button>
                  <h3>•World Object•</h3>
-                 <button onclick="show('Basepart')"><img src="icon/Part.PNG" class="ButtonSIcon">Group</button>
-                 <h3>•Component•</h3>
-                 <button onclick="show('triggerCompID')"><img src="icon/Part.PNG" class="ButtonSIcon">Triggger</button>
-                 <button onclick="show('DetectableCompID')"><img src="icon/Part.PNG" class="ButtonSIcon">Detectable</button>
+                 <button onclick="show('groupObject_ID','GroupDropDown_ID')"><img src="icon/Part.PNG" class="ButtonSIcon">Group</button>
+                 <div id="GroupDropDown_ID" class="dropdownButton" style="display: none;">
+                    <h3>Properties</h3>
+                    <button onclick="scrollto('GroupPosition_ID','groupObject_ID','GroupProp_ID')">Position</button>
+                    <button onclick="scrollto('GroupWorldPosition_ID','groupObject_ID','GroupProp_ID')">World Position</button>
+                    <button onclick="scrollto('GroupRotation_ID','groupObject_ID','GroupProp_ID')">Rotation</button>
+                    <button onclick="scrollto('GroupWorldRotation_ID','groupObject_ID','GroupProp_ID')">World Rotation</button>
+                    <button onclick="scrollto('GroupScale_ID','groupObject_ID','GroupProp_ID')">Scale</button>
+                    <button onclick="scrollto('GroupForward_ID','groupObject_ID','GroupProp_ID')">Forward</button>
+                    <button onclick="scrollto('GroupRight_ID','groupObject_ID','GroupProp_ID')">Right</button>
+                    <button onclick="scrollto('GroupUp_ID','groupObject_ID','GroupProp_ID')">Up</button>
+                    <button onclick="scrollto('GroupColor_ID','groupObject_ID','GroupProp_ID')">Color</button>
+                    <button onclick="scrollto('GroupTexture_ID','groupObject_ID','GroupProp_ID')">Texture</button>
+                    <button onclick="scrollto('GroupEnableCollision_ID','groupObject_ID','GroupProp_ID')">Enable Collision</button>
+                    <button onclick="scrollto('GroupCollideCamera_ID','groupObject_ID','GroupProp_ID')">Collide Camera</button>
+                    <button onclick="scrollto('GroupActive_ID','groupObject_ID','GroupProp_ID')">Active</button>
+                    <h3>Commands</h3>
+                    <button onclick="scrollto('GroupDestroySelf_ID','groupObject_ID','groupCommands_ID')">Destroy Self</button>
+                    <button onclick="scrollto('GroupSendBroadcast_ID','groupObject_ID','groupCommands_ID')">Send Broadcast</button>
+                    <button onclick="scrollto('GroupAddTag_ID','groupObject_ID','groupCommands_ID')">Add Tag</button>
+                    <button onclick="scrollto('GroupRemoveTag_ID','groupObject_ID','groupCommands_ID')">RemoveTag</button>
+                    <button onclick="scrollto('GroupHasTag_ID','groupObject_ID','groupCommands_ID')">Has Tag</button>
+                    <h3>Event</h3>
+                    <button onclick="scrollto('GroupIsCreated_ID','groupObject_ID')">When Object is created</button>
+                    <button onclick="scrollto('GroupWhenDestroyed_ID','groupObject_ID','groupCommands_ID')">When Destroyed</button>
+                    <button onclick="scrollto('GroupWhenBroadcastRecieve_ID','groupObject_ID','groupCommands_ID')">When Broadcast Receive</button>
+                 </div>
+                 <h3>•Component 3D•</h3>
+                 <button onclick="show('triggerComp_ID','triggerDropDown_ID')"><img src="icon/Trigger.PNG" class="ButtonSIcon">Triggger</button>
+                 <div id="triggerDropDown_ID" class="dropdownButton" style="display: none;">
+                    <h3>Behavior</h3>
+                    <button onclick="scrollto('triggerBehavior_ID','triggerComp_ID')">Behavior</button>
+                    <button onclick="scrollto('triggerTransformBehavior_ID','triggerComp_ID')">Transform Behavior</button>
+                    <button onclick="scrollto('triggerCommunityReport_ID','triggerComp_ID')">Community Report</button>
+                    <h3>Properties</h3>
+                    <button onclick="scrollto('triggerActive_ID','triggerComp_ID','TriggerProp_ID')">Is Active</button>
+                    <button onclick="scrollto('triggerMode_ID','triggerComp_ID','TriggerProp_ID')">Trigger Mode</button>
+                    <button onclick="scrollto('triggerTag_ID','triggerComp_ID','TriggerProp_ID')">Trigger Tag</button>
+                    <button onclick="scrollto('triggerShape_ID','triggerComp_ID','TriggerProp_ID')">Trigger Shape</button>
+                    <h3>Event</h3>
+                    <button onclick="scrollto('triggerEnter_ID','triggerComp_ID')">Event On Trigger Enter</button>
+                    <button onclick="scrollto('triggerExit_ID','triggerComp_ID')">Event On Trigger Exit</button>
+                 </div>
+                 <button onclick="show('DetectableComp_ID')"><img src="icon/DetectAble.PNG" class="ButtonSIcon">Detectable</button>
              </div>
 
              <div id="FaqTab" class="FaqClassTab" style="display: none;">
@@ -320,6 +363,8 @@
                 <div id="chgLogHeaders" class="ChgHeaders" style="display: block;">
                     <button onclick="toggleChangelogTabs()" class="toggleLogButton">Close Tab </button>
                 </div>
+                <h1>NEXT MAJOR UPDATE 1.0 IN 01/01/2027</h1>
+                <a href="UNI_Scripting_Documentation.md" download="next_update_info"><span style="color: #2a66c0;">Download Next Update Info(Unclear)</span></a>
                 <h1>Update 0.9.1 09/11/2026</h1>
                 <h3>Update log:</h3>
                 <p>1.Script Section</p>
@@ -516,16 +561,19 @@
 
                 <body onload="show()">
 
-             <div id="introduction" class="page">
+             <div id="introduction" class="page" data-route="#/Introduction">
                 <h1>WELCOME</h1>
                 <p>Welcome to Uni:Craft your world Unofficial Scripting Documentation.</p>
+                <p>Uni Scripting Documentation is an unofficial, community-driven documentation project focused on scripting features in UNI: Craft Your World.
+                    While its primary focus is scripting APIs, this documentation also covers related systems, components, UI features, text formatting, and other technical behaviors that may help creators understand and develop their projects.
+                    The documentation combines official references, direct testing, and community observations to provide practical information about UNI's scripting environment</p>
                 <p>This website was created by <b>ShinSekai</b> to help creators learn <b>Uni</b>(Uni:Craft Your World) scripting more easily.</p>
                 <h3>What is this website?</h3>
                 <p>This documentation contains community-made explanations, examples, and references for <b>Uni</b> scripting features.</p>
                 <h3>Report an Issue</h3>
                 <P>Found incorrect information or missing documentation? Please submit a report.</P>
                 <h3 class="warn">Disclaimer</h3>
-                <p>This documentation is based on personal experience ,testing and official documentation By <b>Uni</b> itself. Some information may be incomplete, incorrect, outdated, or differ after platform updates,
+                <p>This documentation is based on personal experience ,testing,other community Resource and official documentation By <b>Uni</b> itself. Some information may be incomplete, incorrect, outdated, or differ after platform updates,
                     also we only include a scriptable properties except the properties is related to script execution</p>
                 <h3>Notes:</h3>
                 <p><b>Written script code</b> in this documentation is not a valid UNI Syntax,is just a reference from Uni Script Block,Script in <b>UNI</b> is a block based script like scratch and other...</p>
@@ -535,17 +583,23 @@
                      I don't mind how you use it, 
                      as long as you don't claim it as your own work.</p>
 
+                <h1>Resource</h1>
+                <a href="https://uniguidebook.notion.site/?v=63db51a65c11442e9679f579b429f23c" target="_blank" rel="noopener noreferrer" class="Link">Official Documentation - Uni craft your world - notion</a>
+                <p>an official documentation by uni itself</p>
+                <a href="https://uniguidehub.com/docs" target="_blank" rel="noopener noreferrer" class="Link">Unofficial Documentation - Community - Uni Guide Hub</a>
+                <p>an unofficial documentation like This web by Uni Community-RhmanSptra</p>
+
                 <h2>Donation</h2>
                 <p>Saweria:</p>
                 <a href="https://saweria.co/Shinsekaidesu" target="_blank" rel="noopener noreferrer" class="Link">[Support this project]</a>
-                <p>(Pls im broke😂)</p>
+                <p>(Pls im broke😭🤧😹)</p>
              </div>
 
-             <div id="script" class="page">
+             <div id="script" class="page" data-route="api/script">
                 <h1>What is script?</h1>
                 <P>In Uni and other platform ,script is a buch of code use for execute instruction</P>
 
-                <h2>Script Type</h2>
+                <h1>Script Type</h1>
                 <p>Uni has 2 different script type Client and Cloud</p>
                 <p><b>Note:</b>only some user can access client type script regulations are not found</p>
 
@@ -554,13 +608,13 @@
                 <p>Execution flow:Event→Script→Commands</p>
                 <p><b>Note:</b>A script cannot run by itself and must be triggered by an Event</p>
                 <p><b>Note:</b>only Some Events can also provide or return a value to the script</p>
-                <h2>Event-like behavior</h2>
-                <p>Keep Loop Until combined with Wait Until Receive Broadcast can produce behavior similar to an Event waiting for a Broadcast.
-                     However, the script itself must already be running, while
-                      an Event is used to trigger the script</p>
-                <p>Written representation:</p>
-                <code>keep loop until(<span class="booleanfalse">false</span>):Frame by Frame Execution</code>
-                <code>| Wait until recieve broadcast(Select broadcast)</code>
+
+                <h1>Thread-like behavior</h1>
+                <p><b>Observed behavior</b>: Triggering an event again may start another execution while the previous execution is still running. This means multiple executions of the same event can run concurrently.
+                    The exact mechanism behind this behavior is currently undocumented. This is described as thread-like behavior based on its observed behavior, not as confirmation that UNI uses actual threads
+                </p>
+                <p><b>FunFact:</b>This behavior was originally observed/reported by a community member</p>
+                
 
                 <h1>Broadcast</h1>
                 <p>Broadcast is used to send signals that can be received by objects with the <b>When Broadcast Recieve</b> event enabled.</p>
@@ -593,6 +647,15 @@
                 <p>If the event is not visible, click the three-dot menu at the top of the Properties tab and enable the event.</p>
                 <p>Objects with this event enabled can receive broadcast signals.</p>
 
+                <h2>Event-like behavior</h2>
+                <p>Keep Loop Until combined with Wait Until Receive Broadcast can produce behavior similar to an Event waiting for a Broadcast.
+                     However, the script itself must already be running, while
+                      an Event is used to trigger the script</p>
+                <p>Written representation:</p>
+                <code><pre>keep loop until(<span class="booleanfalse">false</span>):Frame by Frame Execution
+     Wait Until Recieve braodcast(select broadcast)</pre>
+                </code>
+
                 <h2>Notes</h2>
                 <ul>
                     <li>The <b>When Broadcast Recieve</b> event is available across various UNI components, systems, object,and other...</li>
@@ -600,11 +663,6 @@
                     <li>The available values depend on the broadcast configuration.</li>
                 </ul>
                 
-                <h1>Thread-like behavior</h1>
-                <p><b>Observed behavior</b>: Triggering an event again may start another execution while the previous execution is still running. This means multiple executions of the same event can run concurrently.
-                    The exact mechanism behind this behavior is currently undocumented. This is described as thread-like behavior based on its observed behavior, not as confirmation that UNI uses actual threads
-                </p>
-                <p><b>FunFact:</b>This behavior was originally observed/reported by a community member</p>
                 <p><span class="warn">Known Issues</span>:When you created broadcast in Model editor mode,the broadcast may cant be saved even you Update/Saved your model</p>
 
                 <h1>Availability</h1>
@@ -636,16 +694,17 @@
                             <td>Tested</td>
                         </tr>
                     </table>
-                    <h2>Notes:</h2>
+                </div>
+
+                <h2>Notes:</h2>
                     <ul>
                         <li>Broadcast and Broadcast Parameters must be in the same name to being available in Model editor-World Runtime</li>
                         <li><span class="warn">Disclaimer:</span>Event and script Availability is Partially tested maybe wrong</li>
                     </ul>
-                </div>
                 
              </div>
 
-             <div id="string" class="page">
+             <div id="string" class="page" data-route="api/string">
                 <h1>What is Text?</h1>
                 <img src="BlockImg/text.png" class="scriptBlockImg">
                 <p>Text is a sequence of characters used to store words, symbols, or sentences. </p>
@@ -807,10 +866,18 @@
                 <p>result=<span class = "booleantrue">True</span></p>
                 <p>if not contains <span class="synString">W</span> will return <span class="booleanfalse">False</span></p>
 
+                <h1>Rich text Formatting</h1>
+                <h2>Color formatting</h2>
+                <p>with using formatting like <#RGB>,<#RGBA>,<#RRGGBB>,<#RRGGBBAA> you can change the color and the opacity of the text</p>
+                <p>Example:</p>
+                <code><#RGB>Hello World</code>
+                <code><#RGBA>Hello World</code>
+                <code><#RRGGBB>Hello World</code>
+                <code><#RRGGBBAA>Hello World</code>
                 
              </div>
 
-             <div id="number" class="page">
+             <div id="number" class="page" data-route="api/number">
                 <h1>What is number?</h1>
                 <img src="BlockImg/number.png" class="scriptBlockImg">
                 <p>UNI uses number for mathematical concept and value used to count, measure, and label quantities</p>
@@ -973,7 +1040,7 @@
                 <img src="BlockImg/math_noiseterrain.png" class="longscriptBlockImg">
             </div>
 
-            <div id="array" class="page">
+            <div id="array" class="page" data-route="api/array">
                 <h1>Array</h1>
 
                 <p>
@@ -991,6 +1058,7 @@
 
                 <h2 id="arraylength">Length</h2>
                 <p>Returns the total number of items stored in the array.</p>
+                <p>Result:<span class="synNumber">Number</span></p>
 
                 <h2 id="randomitem">Random Item</h2>
                 <p>Returns a random item from the array.</p>
@@ -1119,7 +1187,7 @@
                 <p><b>Note:</b> Model Array currently has no accessible properties.</p>
             </div>
 
-            <div id="vector" class="page">
+            <div id="vector" class="page" data-route="api/vector">
             <h1>Vector</h1>
 
             <p>
@@ -1137,27 +1205,31 @@
             <p>Can also be used to set/replace the value of that axis.</p>
 
             <p><b>Example:</b></p>
-            <pre>
-            <span class="synVectorBox">Vector3(200, 200, 200)</span>
-            </pre>
+            <code>Vector 3(200,200,200)</code>
             <p><b>Result:</b></p>
             <p>X → <span class="synNumber">200</span></p>
             <p>Y → <span class="synNumber">200</span></p>
             <p>Z → <span class="synNumber">200</span></p>
 
-            <p><b>Note:</b> Vector2 only has <b>X</b> and <b>Y</b>. Vector3 has <b>X</b>, <b>Y</b>, and <b>Z</b>.</p>
+            <h3>X</h3>
+            <p>X axis means right and left direction</p>
+            <p><b>Availability</b>:Vector 2,vector 3</p>
+            <h3>Y</h3>
+            <p>Y axis Means up and down direction</p>
+            <p><b>Availability</b>:Vector 2,vector 3</p>
+            <h3>Z</h3>
+            <p>Z axis means front and back direction</p>
+            <p><b>Availability</b>:Vector 2</p>
 
             <h2 id="vectorlength">Vector Length</h2>
             <p>Returns the magnitude (distance from the origin) of the vector.</p>
 
             <p><b>Example:</b></p>
-            <pre>
-            <span class="synVectorBox">Vector2(2, 2)</span>
-            </pre>
+            <code>Vector2(2,2)</code>
             <p><b>Result:</b> √(2² + 2²) = √8 ≈ <span class="synNumber">2.83</span></p>
 
             <pre>
-            <span class="synVectorBox">Vector3(200, 200, 200)</span>
+            <code>Vector 3(200,200,200)</code>
             </pre>
             <p><b>Result:</b> √(200² + 200² + 200²) = √120000 ≈ <span class="synNumber">346.41</span></p>
 
@@ -1168,12 +1240,12 @@
 
             <p><b>Example:</b></p>
             <pre>
-            <span class="synVectorBox">Vector2(2, 2)</span>
+            <code>Vector2(2,2)</code>
             </pre>
             <p><b>Result:</b> (2/2.83, 2/2.83) ≈ (<span class="synNumber">0.71</span>, <span class="synNumber">0.71</span>)</p>
 
             <pre>
-            <span class="synVectorBox">Vector3(200, 200, 200)</span>
+            <code>Vector 3(200,200,200)</code>
             </pre>
             <p><b>Result:</b> (200/346.41, 200/346.41, 200/346.41) ≈ (<span class="synNumber">0.58</span>, <span class="synNumber">0.58</span>, <span class="synNumber">0.58</span>)</p>
 
@@ -1183,19 +1255,17 @@
             <p>Returns the angle (in degrees) between two vectors, based on their direction only, not their length.</p>
 
             <p><b>Example:</b></p>
-            <pre>
-            <span class="synVectorBox">Vector2(2, 2) VS Vector2(2, -2)</span>
-            </pre>
+            <p><code>Vector2(2,2)</code> VS <code>Vector2(2,-2)</code></p>
             <p><b>Result:</b> <span class="synNumber">90°</span> — the two vectors point in genuinely different directions.</p>
 
             <p><b>Note:</b> Two vectors that point in the exact same direction (collinear/parallel) will always return <span class="synNumber">0°</span>, even if their lengths are different. Example:</p>
             <pre>
-            <span class="synVectorBox">Vector2(2, 2) VS Vector2(12, 12)</span>
+            <p><code>Vector2(2,2)</code> VS <code>Vector2(12,12)</code></p>
             </pre>
             <p>Result: <span class="synNumber">0°</span> — same direction, different length only.</p>
         </div>
 
-            <div id="Commands" class="page"> 
+            <div id="Commands" class="page" data-route="scriptApi/commands"> 
                 <h1 id="print">Debug.print</h1>
                 <img src="logicBlockimg/command_debug print.png" class="shortscriptBlockImg">
                 <p>debug print used to print value when script is running</p>
@@ -1265,7 +1335,7 @@
                 Comment(<spam class="synString">Text</spam>)
                 </code>
             </div>
-            <div id="Logic" class="page">
+            <div id="Logic" class="page" data-route="scriptApi/logic">
                 <h1 id="if">if</h1>
                 <img src="logicBlockimg/logic_if.png" class="scriptBlockImg">
                 <p>IF checks a condition.If the condition is True, the script inside IF will run.If the condition is False, the script will be skipped.</p>
@@ -1281,6 +1351,13 @@
                 <h2 id="elseif">else if</h2>
                 <p>Else If checks another condition when the previous IF or Else If condition is False</p>
 
+                <code><pre>if (<span class="booleantrue">true</span>)
+    code...
+elseif (<span class="booleantrue">true</span>)
+    code...
+else
+    code...</pre></code>
+
                 <h2>Logic Operators</h2>
                 <h3 id="and">And</h3>
                 <p>If one condition is False, the result will be False.</p>
@@ -1295,25 +1372,40 @@
                 <p>if true or false = <span class="booleantrue">true</span></p>
                 <p>if false or false = <span class="booleanfalse">false</span></p>
 
-                <p>note:"or"&"and" can also be stacked . <b>Example:</b> if true and (true or true)</p>
+                <p>note:"or"&"and" can also be stacked</p>
+                <b>Example:</b>
+                <code>if (<span class="synNumber">1</span>=<span class="synNumber">1</span>)and(<span class="synNumber">2</span>=<span class="synNumber">1</span>)</code>
+                <code>if (<span class="synNumber">1</span>=<span class="synNumber">1</span>)or(<span class="synNumber">2</span>=<span class="synNumber">1</span>)</code>
 
                 <h2>Comparison Operators</h2>
                 <p>this comparision only can be used for number type value</p>
                 <h3 id="morethan">more than<img src="logicBlockimg/morethan.png" class="iconscriptblockimg"></h3>
                 <p>use to check value is more than or not.run script if the value is more than</p>
+                <b>Example:</b>
+                <code>if (<span class="synNumber">5</span>><span class="synNumber">2</span>)</code>
 
                 <h3 id="lessthan">less than<img src="logicBlockimg/lessthan.png" class="iconscriptblockimg"></h3>
                 <p>use to check value is less than or not.run script if the value is less than</p>
+                <b>Example:</b>
+                <code>if (<span class="synNumber">1</span><<span class="synNumber">3</span>)</code>
 
                 <h3 id="lessorequals">less or equals<img src="logicBlockimg/lessorequals.png" class="iconscriptblockimg"></h3>
                 <p>use to check value is less than or equals.run script if the value is more than or equals</p>
+                <b>Example:</b>
+                <code>if (<span class="synNumber">1</span><=<span class="synNumber">3</span>)</code>
 
                 <h3 id="moreorequals">more or equals<img src="logicBlockimg/moreorequals.png" class="iconscriptblockimg"></h3>
                 <p>use to check value is more than or equals.run script if the value is less than or equals</p>
+                <b>Example:</b>
+                <code>if (<span class="synNumber">5</span>>=<span class="synNumber">3</span>)</code>
 
                 <h2 id="iscloneornot">Expression→boolean→is clone or not</h2>
                 <img src="logicBlockimg/logic_cloneornot.png" class="scriptBlockImg">
                 <p>use to checking is the object was created in script or not</p>
+
+                
+
+                
                 
                 <h2 id="hastag">Expression→boolean→Hastag</h2>
                  <img src="logicBlockimg/logic_hastag.png" class="scriptBlockImg">
@@ -1399,7 +1491,7 @@
                 <img src="logicBlockimg/logic_stopallscript.png" class="smallscrptBlockImg">
                 <p>used to stop all active script</p>
             </div>
-            <div id="Expression" class="page">
+            <div id="Expression" class="page" data-route="scriptApi/expression">
                 <h1 id="currentplayer">Current Player</h1>
                 <p>Returns the player currently using the UI. This expression is commonly used to access player-related data such as name, character, inventory, and custom player values.</p>
                 <p>this block same as player block and player block only can get from an event who return player like button UI when button clicked</p>
@@ -1603,7 +1695,7 @@
                 <button onclick="show('array','arraydropdown')">Array</button>
 
             </div>
-            <div id = "variables" class="page">
+            <div id = "variables" class="page" data-route="api/variable">
                 <h1 id="variablesID">Variables</h1>
                 <p>Variables are used to store data that can be read or changed during runtime</p>
                 <h1>Variables Behavior</h1>
@@ -1727,33 +1819,33 @@
                 
                 <a href="https://uniguidebook.notion.site/Variable-19eac57941ac80889a78f694d42e21b4" target="_blank" rel="noopener noreferrer" class="Link">Visit Uni official Variables documentation(Notion)...</a>
             </div>
-            <div id="Basepart" class="page">
+            <div id="groupObject_ID" class="page" data-route="api/group">
                 <h1>Group Object</h1>
                 <p>
                     Group is a basic part used to build objects and environments in your world.
                     UNI provides multiple variations of Part.
                 </p>
 
-                <button onclick="toggleinfo('BasePartProp')">
+                <button onclick="toggleinfo('GroupProp_ID')">
                     See Group Properties
                 </button>
 
-                <div id="BasePartProp" class="card" style="display: none;">
+                <div id="GroupProp_ID" class="card" style="display: none;">
 
-                    <h2>Position</h2>
+                    <h2 id="GroupPosition_ID">Position</h2>
                     <p>
                         Current local position of the Group relative to its parent.
                     </p>
                     <p><b>Parameters:</b> Vector3</p>
 
-                    <h2>World Position</h2>
+                    <h2 id="GroupWorldPosition_ID">World Position</h2>
                     <p>
                         Current world position of the Group, taking its parent's transform
                         into account.
                     </p>
                     <p><b>Parameters:</b> Vector3</p>
 
-                    <h2>Rotation</h2>
+                    <h2 id="GroupRotation_ID">Rotation</h2>
                     <p>
                         Current local rotation of the Group relative to its parent.
                     </p>
@@ -1768,20 +1860,20 @@
                         <code>(90, 0, 181)</code>. The exact cause is currently unknown.
                     </div>
 
-                    <h2>World Rotation</h2>
+                    <h2 id="GroupWorldRotation_ID">World Rotation</h2>
                     <p>
                         Current world rotation of the Group, taking its parent's rotation
                         into account.
                     </p>
                     <p><b>Parameters:</b> Vector3</p>
 
-                    <h2>Scale</h2>
+                    <h2 id="GroupScale_ID">Scale</h2>
                     <p>
                         Current size of the Group on the X, Y, and Z axes.
                     </p>
                     <p><b>Parameters:</b> Vector3</p>
 
-                    <h2>Forward</h2>
+                    <h2 id="GroupForward_ID">Forward</h2>
                     <p>
                         Returns the Group's forward direction based on its current rotation.
                         Each component of the Vector3 is between -1 and 1.
@@ -1798,7 +1890,7 @@
 
                     <pre><code>Group.Position + Group.Forward</code></pre>
 
-                    <h2>Right</h2>
+                    <h2 id="GroupRight_ID">Right</h2>
                     <p>
                         Returns the Group's right direction based on its current rotation.
                         Each component of the Vector3 is between -1 and 1.
@@ -1815,7 +1907,7 @@
 
                     <pre><code>Group.Position + Group.Right</code></pre>
 
-                    <h2>Up</h2>
+                    <h2 id="GroupUp_ID">Up</h2>
                     <p>
                         Returns the Group's upward direction based on its current rotation.
                         Each component of the Vector3 is between -1 and 1.
@@ -1832,32 +1924,32 @@
 
                     <pre><code>Group.Position + Group.Up</code></pre>
 
-                    <h2>Color</h2>
+                    <h2 id="GroupColor_ID">Color</h2>
                     <p>
                         Current color of the Group.
                     </p>
                     <p><b>Parameters:</b> Enum</p>
 
-                    <h2>Texture</h2>
+                    <h2 id="GroupTexture_ID">Texture</h2>
                     <p>
                         Current texture applied to the Group.
                     </p>
                     <p><b>Parameters:</b> Enum</p>
 
-                    <h2>Enable Collision</h2>
+                    <h2 id="GroupEnableCollision_ID">Enable Collision</h2>
                     <p>
                         Determines whether the Group can collide with other objects.
                     </p>
                     <p><b>Parameters:</b> Boolean</p>
 
-                    <h2>Collide With Camera</h2>
+                    <h2 id="GroupCollideCamera_ID">Collide With Camera</h2>
                     <p>
                         Determines whether the camera can collide with the Group.
                         When disabled, the camera can pass through the Group.
                     </p>
                     <p><b>Parameters:</b> Boolean</p>
 
-                    <h2>Is Active</h2>
+                    <h2 id="GroupActive_ID">Is Active</h2>
                     <p>
                         Determines whether the Group is active in the world.
                         When set to false, the Group becomes inactive and is no longer
@@ -1879,60 +1971,60 @@
                     
                 </div>
 
-                <button onclick="toggleinfo('BasePartMethod')">
+                <button onclick="toggleinfo('groupCommands_ID')">
                     See BasePart Commands
                 </button>
 
-                <div id="BasePartMethod" class="methodcard" style="display: none;">
+                <div id="groupCommands_ID" class="methodcard" style="display: none;">
 
-                    <h1>Destroy Self</h1>
+                    <h2 id="GroupDestroySelf_ID">Destroy Self</h2>
                     <p>
                         Destroys the Group and removes it from the world.
                     </p>
+                    <p>Activated When destroyed Event</p>
 
-                    <h1>Send Broadcast</h1>
+                    <h2 id="GroupSendBroadcast_ID">Send Broadcast</h2>
                     <p>
                         Sends a broadcast signal.
                     </p>
 
-                    <h1>Add Tag</h1>
+                    <h2 id="GroupAddTag_ID">Add Tag</h2>
                     <p>
                         Adds a tag to the Group.
                     </p>
-                    <p>Parameters:<span class="synString">String</span></p>
+                    <p><b>Parameters</b>:<span class="synString">String</span></p>
 
-                    <h1>Remove Tag</h1>
+                    <h2 id="GroupRemoveTag_ID">Remove Tag</h2>
                     <p>
                         Removes a  specific tag from the Group.
                     </p>
-                    <p>Parameters:<span class="synString">String</span></p>
+                    <p><b>Parameters</b>:<span class="synString">String</span></p>
 
-                    <h1>Has Tag</h1>
-                    <p>
-                        Checks whether the Group has a specific tag.
-                    </p>
-                    <p>Parameters:<span class="synString">String</span></p>
+                    <h2 id="GroupHasTag_ID">Has Tag</h2>
+                    <p>Checks whether the Group has a specific tag.</p>
+                    <p><b>Parameters</b>:<span class="synString">String</span></p>
+                    <p><b>Return Value</b>:Boolean(<span class="booleantrue">true</span>/</b><span class="booleanfalse">false</span>)</p>
                 </div>
                 <h1>Group Event</h1>
-                    <h2>When Object is Created</h2>
+                    <h2 id="GroupIsCreated_ID">When Object is Created</h2>
                     <p>Triggered when the object is created in the world</p>
                     <p><b>Returns Value:</b>None</p>
                     <p><b>Availability: </b>Model Editor and World/Game Editor</p>
-                    <h2>When Destroyed</h2>
+                    <h2 id="GroupWhenDestroyed_ID">When Destroyed</h2>
                     <p>Triggered when the object is destroyed using the Destroy Self command or other method</p>
                     <p><b>Return Value: </b>None</p>
                     <p><b>Availability: </b>Model Editor and World/Game Editor</p>
-                    <h2>When Broadcast Recieve</h2>
+                    <h2 id="GroupWhenBroadcastRecieve_ID">When Broadcast Recieve</h2>
                     <p>Triggered when the object receives a broadcast message</p>
                     <button onclick="show('script')">see Broadcast</button>
                     <p><b>Availability: </b>Model Editor and World/Game Editor(For Group)</p>
                 <a href="https://uniguidebook.notion.site/Group-77411f92584d4ddbbc3ea479d8ddf3d3" target="_blank" rel="noopener noreferrer" class="Link">Visit Uni official Group documentation(Notion)...</a>
             </div>
-            <div id="triggerCompID" class="page">
+            <div id="triggerComp_ID" class="page" data-route="api/trigger">
                 <h1 id="triggerDesc">Trigger</h1>
                 <p>The Trigger component allows an object to detect other objects that enter or exit its trigger area</p>
                 <p>It can be used to detect objects based on the selected Trigger Mode and execute scripts when a detection event occurs</p>
-                <h1 id="triggerBehavior">Behavior</h1>
+                <h1 id="triggerBehavior_ID">Behavior</h1>
                 <p>The Trigger component detects objects within its defined area</p>
                 <p>When an object enters or exits the trigger area, the corresponding event can be triggered</p>
                 <ul>
@@ -1942,16 +2034,22 @@
                 <p>The Trigger component can use different detection modes to determine which objects can activate its events</p>
                 <p>the trigger cant detect object itself that attached to the trigger</p>
                 <p>the trigger cant detect an object with Collision false even the object has detectable component</p>
-                <h1 id="triggerTransformBehavior">Transform behavior</h1>
+                <h1 id="triggerTransformBehavior_ID">Transform behavior</h1>
                 <p>When the trigger is attached to an object</p>
                 <p>Trigger size,position & rotation is depent on object itself who attached to the trigger</p>
                 <p>Rotation is affect to trigger hitbox</p>
-                <button onclick="toggleinfo('TriggerProp')">See trigger properties</button>
-                <div id="TriggerProp" class="card" style="display: none;">
-                    <h1>Is active</h1>
+                <h1 id="triggerCommunityReport_ID">Community Report:</h1>
+                <h2>Trigger Interaction During Flight and Ragdoll</h2>
+                <p>A community member reported a potential issue involving Trigger interactions while a player is in Flight or Ragdoll mode</p>
+                <p>According to the report, when a player in Flight or Ragdoll mode touches a Trigger, the Trigger may fail to activate its expected behavior</p>
+                <p>Verification Status: Not directly tested</p>
+                <p><b>Note</b>: This behavior is based on a community report and has not been independently reproduced. It should not be considered a confirmed Trigger limitation</p>
+                <button onclick="toggleinfo('TriggerProp_ID')">See trigger properties</button>
+                <div id="TriggerProp_ID" class="card" style="display: none;">
+                    <h1 id="triggerActive_ID">Is active</h1>
                     <p>Determines whether the Trigger component is active</p>
                     <p>Parameters: Boolean</p>
-                    <h1>Trigger mode</h1>
+                    <h1 id="triggerMode_ID">Trigger mode</h1>
                     <p>Determines how the Trigger component detects objects</p>
                     <h2>Modes:</h2>
                     <ul>
@@ -1961,13 +2059,13 @@
                         <li><b>Tag</b>:detect all object who contains a specified tag</li>
                     </ul>
                     <p><b>Note</b>:This property is Non-scriptable</p>
-                    <h1>Trigger tag</h1>
+                    <h1 id="triggerTag_ID">Trigger tag</h1>
                     <p>Specifies the tag used to filter objects when Trigger Mode is set to Tag</p>
                     <p>Only can contains 1 tag</p>
                     <p><b>Notes</b>:if your object is group object,your object must have <b>Detectable Component</b> and specified tag</p>
                     <p><b>Notes</b>:character cant be detected if the character doesnt have a specified tag</p>
                     <p>Parameters:string</p>
-                    <h1>Shape</h1>
+                    <h1 id="triggerShape_ID">Shape</h1>
                     <p>Determines the shape of the Trigger detection area</p>
                     <p>Shapes:</p>
                     <ul>
@@ -1977,7 +2075,7 @@
                     </ul>
                     <p><b>Note</b>:This property is Non-scriptable</p>
                 </div>
-                <h1>Trigger Event</h1>
+                <h1 id="triggerEvent_ID">Trigger Event</h1>
                 <div class="table-container">
                     <table class="QuickRef">
                     <tr>
@@ -2000,7 +2098,7 @@
                     </tr>
                     </table>
                 </div>
-                <h3>Trigger Requirements</h3>
+                <h3 id="triggerRequirement_ID">Trigger Requirements</h3>
                 <div class="table-container">
                     <table class="QuickRef">
                         <tr>
@@ -2046,11 +2144,11 @@
                         </tr>
                     </table>
                 </div>
-                <h2>On Trigger Enter</h2>
+                <h2 id="triggerEnter_ID">On Trigger Enter</h2>
                 <p><b>Conditions</b>: By default, this event is triggered when a Character enters the Trigger area.</p>
                 <p>Group Objects require the Detectable component to trigger this event.</p>
 
-                <h2>On Trigger Exit</h2>
+                <h2 id="triggerExit_ID">On Trigger Exit</h2>
                 <p><b>Conditions</b>: Triggered when a detected Object leaves the Trigger area.</p>
                 <p><b>Official Notes</b>: This event can also be triggered when an Object is teleported outside the Trigger area.</p>
                 <h1>Editor Behavior</h1>
@@ -2075,20 +2173,23 @@
                 
                 <a href="https://uniguidebook.notion.site/Trigger-be17a1c20d8746f8acfb7f007e98d777" target="_blank" rel="noopener noreferrer" class="Link">Uni official trigger documentation(Notion)...</a>
             </div>
-            <div id="DetectableCompID" class="page">
+            <div id="DetectableComp_ID" class="page" data-route="api/detectable">
                 <h1>Detectable Component</h1>
                 <p>Detect able component can be used to Can be Detected by <b>Trigger Component</b> to trigger the event
                      when group object who contains Detectable component is enter and exit the trigger
                 </p>
                 
                 <h1>Properties</h1>
-                <h2>Active</h2>
+                <h2 id="DetectableActive_ID">Active</h2>
                 <p>Determines whether the Detectable component is active</p>
                 <p>Detect able component must be in active true to Force the trigger</p>
                 <p><b>Parameters</b>:Boolean</p>
                 <a href="https://uniguidebook.notion.site/Detectable-144ac57941ac80839145d49164d83ef6" target="_blank" rel="noopener noreferrer" class="Link">Uni official Detectable documentation(Notion)...</a>
             </div>
+            <div id="CameraCOmp_ID" class="page" data-route="api/camera">
+                <h1>Camera Component</h1>
 
+            </div>
         </div>
         </div>
          <script src="UniJavaS.js"></script>

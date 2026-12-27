@@ -1,5 +1,8 @@
 let lastShow = localStorage.getItem("lastShow") || "introduction";
 
+const Aliases = {"introduction": "/introduction"}
+const pages = [...document.querySelectorAll(".page[data-route]")]
+
 window.addEventListener('DOMContentLoaded', () => {
     if (window.innerWidth <= 768) {
         document.getElementById('sidebar').classList.add('sidebar-closed');
@@ -25,7 +28,6 @@ function toggleChangelogTabs(){
     }else{
          ChangelogTab.style.display = "none"
     }
-    console.log(ChangelogTab.style.display)
 }
 
 function toggleFaqTab(){
@@ -59,23 +61,92 @@ function show(page,id) {
     showdorpdownbutton(id)
 }
 
-function scrollto(id,page){
-    show(page,null)
-    let target =  document.getElementById(id);
-    target.scrollIntoView({behavior:"smooth"})
+function toggleinfo(infoid) {
+    let info = document.getElementById(infoid);
+
+    if (getComputedStyle(info).display === "none") {
+        info.style.display = "block";
+    } else {
+        info.style.display = "none";
+    }
 }
 
-function toggleinfo(infoid){
-    let info = document.getElementById(infoid);
-    if(info.style.display === "none"){
-        info.style.display = "block"
+function scrollto(id, page, card) {
+    show(page, null);
+
+    let object = document.getElementById(card);
+
+    if (object && getComputedStyle(object).display === "none") {
+        toggleinfo(card);
     }
-    else{
-        info.style.display = "none"
-    }
+
+    requestAnimationFrame(() => {
+        let target = document.getElementById(id);
+
+        if (target) {
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    });
 }
 
 function toggleSidebar(){
     document.getElementById('sidebar').classList.toggle('sidebar-closed');
     document.getElementById('backdrop').classList.toggle('active');
 }
+
+function findpage(path){
+    let best = null;
+    for(const p of pages){
+        const r = p.dataset.route;
+        if ((path === r || path.startswith(r + "/")) &&
+        (!best || r.length > NodeList.dataset.route.length)) best = p;
+    }
+    if(best){
+        return best
+    }
+}
+
+function route() {
+  let path = decodeURIComponent(location.hash.replace(/^#\/?/, ""))
+               .toLowerCase().replace(/\/$/, "") || "base/introduction";
+  path = ALIASES[path] || path;
+
+  const page = findPage(path) || document.querySelector('[data-route="404"]');
+  pages.forEach(p => p.hidden = p !== page);
+  document.title = page.dataset.title + " | UNI Scripting Docs";
+
+  document.querySelectorAll(".sidebar a").forEach(a =>
+    a.setAttribute("aria-current", a.hash === "#/" + page.dataset.route ? "page" : "false"));
+
+  // sub-bagian: #/components/camera/properties → scroll ke <h2 id="properties">
+  const sub = path.slice(page.dataset.route.length + 1);
+  const target = sub && page.querySelector("#" + CSS.escape(sub));
+  target ? target.scrollIntoView() : window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", route);
+window.addEventListener("DOMContentLoaded", route);
+
+document.addEventListener("click", e => {
+  if (e.target.matches(".copy-link")) navigator.clipboard.writeText(location.href);
+});
+
+ class UniVector extends HTMLElement {
+            constructor() {
+                super();
+            }
+        }
+
+        // Mendaftarkan tag <uni-vector> ke browser
+        customElements.define('uni-vector', UniVector)
+class DocsTag extends HTMLElement {
+    connectedCallback(){
+        const tagType = this.getAttribute("tagType") || "tagName" ;
+        this.innerHTML = '<h3>#<strong>${tagType}</strong></h3>';
+    }
+}
+
+customElements.define('docs-tag',DocsTag)
