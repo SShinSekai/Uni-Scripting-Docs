@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNI Scripting Docs — Changelog</title>
+  <link href="icon/favicon.png" rel="icon" type="image/png" />
+  <link href="icon/favicon.ico" rel="icon" type="image/x-icon" />
+  <link href="icon/apple-touch-icon.png" rel="apple-touch-icon" />
+  <link href="UniCss.css" rel="stylesheet" />
+  <link rel="stylesheet" href="UniCss.css" />
+</head>
+<body class="changelog-page" data-no-search="true">
+  <header class="topbar">
+    <a class="site" href="index.html">UNI Scripting Documentation</a>
+    <div class="topbar-tools">
+      <a class="topbar-tool" href="index.html">← Back to Docs</a>
+    </div>
+  </header>
+
+  <main class="center-timeline-wrap">
+    <div id="eventBanner"></div>
+    <div class="center-timeline-header">
+      <h1>Changelog</h1>
+      <p class="muted">Release history &amp; documentation updates</p>
+    </div>
+
+    <div class="center-timeline">
+
+       <article class="ct-item" data-date="2027-01-01">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <div class="ct-box">
+          <div class="ct-top">
+            <h2>NEW YEAR UPDATE 1.0</h2>
+            <time datetime="2027-01-01">2027-01-01</time>
+          </div>
+          <p class="ct-lead">Major documentation expansion, website redesign, and navigation improvements.</p>
+          <details class="ct-details" open>
+            <summary>Update Details</summary>
+            <div class="ct-details-body">
+              <p>1. Documentation</p>
+              <p><strong>Added Content</strong></p>
+              <ul>
+                <li>Added <a href="#/api/color">Color</a>,<a href="#/api/material">Material</a>, <a href="#/api/image">Image</a>, <a href="#/api/audio">Audio</a>, <a href="#/api/clothing">Clothing</a>, and <a href="#/api/prop">Prop</a> documentation.</li>
+                <li>Added <a href="#/guide/learning-roadmap"></a> and <a href="#/api/rich-text">Rich Text</a> Formatting documentation.</li>
+                <li>Added <a href="#/api/ui-system"></a>, <a href="#/api/ui-base">UI Base</a>, and <a href="#/api/layer">Layer</a> documentation.</li>
+                <li>Added <a href="#/api/player"></a> documentation, including <a href="#/api/player/camera">Player Camera</a>, <a href="#/api/player/Inventory">Inventory</a>, and <a href="#/api/player/ui">Player UI</a>.</li>
+                <li>Added UI Object documentation for <a href="#/api/ui-button">UI Button</a>, <a href="#/api/ui-scroll-panel"></a>, <a href="#/api/ui-group">UI Group</a>, <a href="#/api/ui-joystick"></a>, and <a href="#/api/ui-score-rank">UI Score Rank</a>.</li>
+                <li>Expanded Script documentation with <a href="#/api/script/execution-mode">Execution Mode</a> and <a href="#/api/script/security-considerations-id">General Security Considerations</a>.</li>
+                <li>Added further behavior notes and references across existing documentation.</li>
+              </ul>
+              <p><strong>Removed Content</strong></p>
+              <ul>
+                <li>Removed incorrect info. Several sections and route names were reorganized or renamed.</li>
+              </ul>
+
+              <p>2. Features</p>
+              <p><strong>Added Content</strong></p>
+              <ul>
+                <li>Replaced the previous page-switching system with route-based navigation.</li>
+                <li>Added documentation search with support for search filters.</li>
+                <li>Added hierarchy navigation and an option to indent hierarchy levels.</li>
+                <li>Added controls to show or hide documentation images and videos.</li>
+                <li>Added modal-based FAQ and changelog panels with close and backdrop controls.</li>
+                <li>Added persistent website settings.</li>
+              </ul>
+              <p><strong>Removed Content</strong></p>
+              <ul>
+                <li>Removed the legacy dropdown-based navigation and its previous page-switching functions.</li>
+                <li>Replaced the old navigation route identifiers with the new route structure. The related documentation content was reorganized rather than deleted.</li>
+              </ul>
+
+              <p>3. UI</p>
+              <p><strong>Added Content</strong></p>
+              <ul>
+                <li>Introduced a redesigned documentation layout with a top bar and collapsible sidebar.</li>
+                <li>Added responsive sidebar behavior for smaller screens.</li>
+                <li>Added six selectable themes: Eclipse, Tetsusabi, Ambassador Blue, Steel Sky, News Dawn, and Coffee Roast.</li>
+                <li>Added text color, text size, and sidebar width settings.</li>
+                <li>Added a contrast readout for selected text and background combinations.</li>
+                <li>Improved documentation tags, tables, media presentation, and content hierarchy styling.</li>
+              </ul>
+              <p><strong>Removed Content</strong></p>
+              <ul>
+                <li>Replaced the previous fixed visual layout and its legacy styling with the new responsive design system.</li>
+              </ul>
+
+              <p>4. Other</p>
+              <p><strong>Added Content</strong></p>
+              <ul>
+                <li>Restructured the HTML, CSS, and JavaScript files to support the updated documentation system.</li>
+                <li>Added a dedicated changelog page while retaining the changelog panel in the main documentation site.</li>
+                <li>The New Year banner is scheduled to end 7 days after New Year's Day.</li>
+              </ul>
+              <p><strong>Removed Content</strong></p>
+              <ul>
+                <li>Removed obsolete implementation code that was replaced by the new navigation, layout, and interaction systems.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+      <!-- Update 0.9.1 -->
+      <article class="ct-item" data-date="2026-11-09">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <div class="ct-box">
+          <div class="ct-top">
+            <h2>Update 0.9.1</h2>
+            <time datetime="2026-11-09">2026-11-09</time>
+          </div>
+          <p class="ct-lead">Script &amp; Broadcast availability info, bug/documentation fixes, and a Close button in the FAQ panel.</p>
+          <details class="ct-details">
+            <summary>Update Details</summary>
+            <div class="ct-details-body">
+              <p>1. Script Section</p>
+              <ul>
+                <li>Added Script Availability info</li>
+                <li>Added event Availability info</li>
+                <li>Added Broadcast Availability info</li>
+                <li>Added Broadcast Parameters Availability info</li>
+              </ul>
+              <p>2. Other update</p>
+              <ul>
+                <li>Fix some bug</li>
+                <li>Fix Some Documentation</li>
+                <li>Added Close button in FAQ panel</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Update 0.9 -->
+      <article class="ct-item" data-date="2026-11-08">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <div class="ct-box">
+          <div class="ct-top">
+            <h2>Update 0.9</h2>
+            <time datetime="2026-11-08">2026-11-08</time>
+          </div>
+          <p class="ct-lead">Interaction Components (Trigger &amp; Detectable), Variable Availability, Broadcast, Commands, Expression, and an Easter Egg.</p>
+          <div class="ct-links">
+            <button class="visitbutton" data-navigate="#/api/trigger" type="button">Visit Trigger→</button>
+            <button class="visitbutton" data-navigate="#/api/detectable" type="button">Visit Detectable→</button>
+            <button class="visitbutton" data-navigate="#/api/variables" type="button">Visit Variables→</button>
+            <button class="visitbutton" data-navigate="#/api/group" type="button">Visit Group→</button>
+            <button class="visitbutton" data-navigate="#/api/expression" type="button">Visit Expression→</button>
+            <button class="visitbutton" data-navigate="#/api/commands" type="button">Visit Commands→</button>
+            <button class="visitbutton" data-navigate="#/api/script" type="button">Visit Script→</button>
+            <button class="visitbutton" data-navigate="#/guide/introduction" type="button">Visit Introduction→</button>
+          </div>
+          <details class="ct-details">
+            <summary>Update Details</summary>
+            <div class="ct-details-body">
+              <p>1. Interaction Components:</p>
+              <ul>
+                <li>Added Trigger Component documentation</li>
+                <li>Added Detectable Component documentation</li>
+                <li>Added Trigger behavior, detection modes, and properties</li>
+                <li>Added Trigger Event documentation</li>
+                <li>Added Trigger Requirements reference for Group Objects and Characters</li>
+                <li>Added Trigger Transform Behavior documentation</li>
+                <li>Added Trigger Editor Behavior documentation</li>
+                <li>Added information about Collision and Detectable requirements</li>
+              </ul>
+              <p>2. Variables section improvements:</p>
+              <ul>
+                <li>Added Variable Availability documentation for different editor and runtime contexts</li>
+                <li>Added additional notes about Player parameter type restrictions</li>
+                <li>Improved Global Variable behavior documentation</li>
+              </ul>
+              <p>3. Script section improvements:</p>
+              <ul>
+                <li>Added additional Broadcast documentation</li>
+                <li>Added Broadcast parameter behavior information</li>
+                <li>Added Known Issue about Broadcast saving behavior in Model Editor</li>
+              </ul>
+              <p>4. Commands section improvements:</p>
+              <ul>
+                <li>Added additional Written Script Code representations</li>
+                <li>Added information about Create Model references requiring manual updates after model changes</li>
+                <li>Improved Tween documentation with real-time property update behavior</li>
+              </ul>
+              <p>5. Expression section improvements:</p>
+              <ul>
+                <li>Expanded Audio documentation</li>
+                <li>Improved Sky documentation</li>
+                <li>Expanded Lighting property documentation</li>
+                <li>Improved View &amp; Filter documentation</li>
+                <li>Improved Floor property documentation</li>
+                <li>Added additional parameter type information and property notes</li>
+              </ul>
+              <p>6. Group section improvements:</p>
+              <ul>
+                <li>Improved Group tag command descriptions</li>
+              </ul>
+              <p>7. Introduction section:</p>
+              <ul>
+                <li>Added "ShinSekai Personality" Easter Egg</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Update 0.8.2 -->
+      <article class="ct-item" data-date="2026-10-24">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <div class="ct-box">
+          <div class="ct-top">
+            <h2>Update 0.8.2</h2>
+            <time datetime="2026-10-24">2026-10-04</time>
+          </div>
+          <p class="ct-lead">Parameters Type, Local Variable, Written Script Code, Script Execution Flow, Tan workaround, and Donation section.</p>
+          <div class="ct-links">
+            <button class="visitbutton" data-navigate="#/api/variables" type="button">Visit Variables section→</button>
+            <button class="visitbutton" data-navigate="#/api/commands" type="button">Visit Commands→</button>
+            <button class="visitbutton" data-navigate="#/api/script" type="button">Visit Script→</button>
+            <button class="visitbutton" data-navigate="#/api/number" type="button">Visit Number→</button>
+            <button class="visitbutton" data-navigate="#/api/expression" type="button">Visit Expression→</button>
+          </div>
+          <details class="ct-details">
+            <summary>Update Details</summary>
+            <div class="ct-details-body">
+              <p>1. Variables section improvements:</p>
+              <ul>
+                <li>Added Parameters Type documentation</li>
+                <li>Added Parameters Type reference image</li>
+                <li>Added additional Parameters Types</li>
+                <li>Added shortcuts to existing documentation for supported Parameters Types</li>
+                <li>Added Note about changing variable value types through script</li>
+                <li>Added Enum value storage information and observed limitations</li>
+                <li>Added information that Object values can store UI Objects</li>
+                <li>Added Note about Player Variable using Player as its Parameters Type</li>
+                <li>Improved Player Variable documentation for Cloud Variables</li>
+                <li>Added Local Variable documentation</li>
+              </ul>
+              <p>2. Commands section improvements:</p>
+              <ul>
+                <li>Added Written Script Code representation for command blocks</li>
+                <li>Added shortcut from Create New to Local Variable documentation</li>
+                <li>Added shortcut to Array documentation</li>
+                <li>Improved Execute documentation with return value information and example</li>
+                <li>Improved Tween documentation with duration and stopping behavior information</li>
+              </ul>
+              <p>3. Script section improvements:</p>
+              <ul>
+                <li>Added "What is Event?" documentation</li>
+                <li>Added script execution flow</li>
+                <li>Added information that scripts must be triggered by an Event</li>
+                <li>Added information about Events that can provide or return values</li>
+                <li>Added Event-like behavior documentation using Keep Loop Until and Wait Until Receive Broadcast</li>
+                <li>Added Thread-like behavior documentation based on observed behavior</li>
+              </ul>
+              <p>4. Number section:</p>
+              <ul>
+                <li>Added Tan workaround using Sin and Cos</li>
+                <li>Added shortcut to Tan documentation</li>
+              </ul>
+              <p>5. Introduction section:</p>
+              <ul>
+                <li>Added Donation section</li>
+                <li>Added information about Written Script Code being a reference to UNI Script Blocks, not valid UNI syntax</li>
+              </ul>
+              <p>6. Expression section</p>
+              <ul>
+                <li>Added array shortcut in all player documentation</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Update 0.8.1 -->
+      <article class="ct-item" data-date="2026-10-11">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <div class="ct-box">
+          <div class="ct-top">
+            <h2>Update 0.8.1</h2>
+            <time datetime="2026-10-11">2026-10-11</time>
+          </div>
+          <p class="ct-lead">Group Events, improved Broadcast docs, Properties vs Variables FAQ, and UI improvements.</p>
+          <div class="ct-links">
+            <button class="visitbutton" data-navigate="#/api/group" type="button">Visit Group section→</button>
+            <button class="visitbutton" data-navigate="#/api/script" type="button">Visit Broadcast→</button>
+          </div>
+          <details class="ct-details">
+            <summary>Update Details</summary>
+            <div class="ct-details-body">
+              <p>1. Added documentation for Group Events:</p>
+              <ul>
+                <li>When Object is Created</li>
+                <li>When Destroyed</li>
+                <li>When Broadcast Recieven</li>
+              </ul>
+              <p>2. Improved the Broadcast documentation, including Parameters and Sender</p>
+              <p>3. Added an FAQ explaining the difference between Properties and Variables</p>
+              <p>4. Clarified the purpose and sources of FAQ entries</p>
+              <p>5. Improved UI styling for better readability.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Update 0.8 -->
+      <article class="ct-item" data-date="2026-10-04">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <div class="ct-box">
+          <div class="ct-top">
+            <h2>Update 0.8</h2>
+            <time datetime="2026-10-04">2026-10-04</time>
+          </div>
+          <p class="ct-lead">New BasePart / Group section &amp; commands, website FAQ, Vector math note, and Set block updates.</p>
+          <div class="ct-links">
+            <button class="visitbutton" data-navigate="#/api/group" type="button">Visit Group section→</button>
+          </div>
+          <details class="ct-details">
+            <summary>Update Details</summary>
+            <div class="ct-details-body">
+              <p>1. BasePart / Group section (New):</p>
+              <ul>
+                <li>Position</li>
+                <li>World Position</li>
+                <li>Rotation</li>
+                <li>World Rotation</li>
+                <li>Scale</li>
+                <li>Forward</li>
+                <li>Right</li>
+                <li>Up</li>
+                <li>Color</li>
+                <li>Texture</li>
+                <li>Enable Collision</li>
+                <li>Collide With Camera</li>
+                <li>Is Active</li>
+              </ul>
+              <p>2. BasePart / Group commands:</p>
+              <ul>
+                <li>Destroy Self</li>
+                <li>Send Broadcast</li>
+                <li>Add Tag</li>
+                <li>Remove Tag</li>
+                <li>Has Tag</li>
+              </ul>
+              <p>3. BasePart / Group documentation improvements:</p>
+              <ul>
+                <li>Added Parameters information for properties</li>
+                <li>Added Use Case for Forward, Right, and Up</li>
+                <li>Added Known Issue for Rotation</li>
+                <li>Added Note for non-scriptable properties</li>
+                <li>Non-scriptable properties: Tint Mode, Tiling Mode, Tiling Value</li>
+              </ul>
+              <p>4. FAQ section:</p>
+              <ul>
+                <li>Added FAQ about the documentation website</li>
+                <li>Added information about the website creator</li>
+                <li>Added information about question submission</li>
+                <li>Added information about supported question types</li>
+              </ul>
+              <p>5. Number section:</p>
+              <ul>
+                <li>Added Note that Mathematical Operation can also be used to modify Vector values</li>
+              </ul>
+              <p>6. Set block:</p>
+              <ul>
+                <li>Added information about "Add (+)" and "Reduce (-)"</li>
+                <li>"Change To" can be changed to "Add" or "Reduce" when the value is a Number/Vector</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Update 0.7 -->
+      <article class="ct-item" data-date="2026-09-13">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <div class="ct-box">
+          <div class="ct-top">
+            <h2>Update 0.7</h2>
+            <time datetime="2026-09-13">2026-09-13</time>
+          </div>
+          <p class="ct-lead">Added Change log for update information.</p>
+          <details class="ct-details">
+            <summary>Update Details</summary>
+            <div class="ct-details-body">
+              <p>Added Change log for update information</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Update 0.6.3 -->
+      <article class="ct-item" data-date="2026-09-11">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <div class="ct-box">
+          <div class="ct-top">
+            <h2>Update 0.6.3</h2>
+            <time datetime="2026-09-11">2026-09-11</time>
+          </div>
+          <p class="ct-lead">Fix Some Bugs in Mobile UI.</p>
+          <details class="ct-details">
+            <summary>Update Details</summary>
+            <div class="ct-details-body">
+              <p>Fix Some Bugs in Mobile UI</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Update 0.6 -->
+      <article class="ct-item" data-date="2026-09-11">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <div class="ct-box">
+          <div class="ct-top">
+            <h2>Update 0.6</h2>
+            <time datetime="2026-09-11">2026-09-11</time>
+          </div>
+          <p class="ct-lead">Added Mobile UI.</p>
+          <details class="ct-details">
+            <summary>Update Details</summary>
+            <div class="ct-details-body">
+              <p>Added Mobile UI</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Update 0.5 -->
+      <article class="ct-item" data-date="2026-09-10">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <div class="ct-box">
+          <div class="ct-top">
+            <h2>Update 0.5</h2>
+            <time datetime="2026-09-10">2026-09-10</time>
+          </div>
+          <p class="ct-lead">New Vector section, Array heading restructure, and dropdown button for Expression.</p>
+          <div class="ct-links">
+            <button class="visitbutton" data-navigate="#/api/vector" type="button">Visit Vector section→</button>
+            <button class="visitbutton" data-navigate="#/api/array" type="button">Visit Array section→</button>
+            <button class="visitbutton" data-navigate="#/api/expression" type="button">Visit Expression section→</button>
+          </div>
+          <details class="ct-details">
+            <summary>Update Details</summary>
+            <div class="ct-details-body">
+              <p>1. Vector section (New):</p>
+              <ul>
+                <li>Properties X/Y/Z</li>
+                <li>Length</li>
+                <li>Normalize</li>
+                <li>Angle between vector</li>
+              </ul>
+              <p>2. Array section - Heading restructure</p>
+              <p>3. Dropdown button for expression section</p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script src="UniJavaS.js"></script>
+  <script>
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-navigate]");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const target = btn.dataset.navigate || "#/";
+      const hash = target.startsWith("#") ? target : `#${target}`;
+      window.location.href = `index.html${hash}`;
+    }, true);
+  </script>
+</body>
+</html>
