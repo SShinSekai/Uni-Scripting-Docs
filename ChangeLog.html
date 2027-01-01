@@ -468,6 +468,7 @@
       const hash = target.startsWith("#") ? target : `#${target}`;
       window.location.href = `index.html${hash}`;
     }, true);
+    document.querySelectorAll('a[href^="#/"]').forEach(a => a.setAttribute("href", "index.html" + a.getAttribute("href")));
   </script>
 </body>
 </html>

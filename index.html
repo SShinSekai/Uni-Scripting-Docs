@@ -25,7 +25,7 @@
 
             <button aria-controls="faqPanel" aria-haspopup="dialog" class="topbar-tool" data-modal-open="faq"
                 type="button"><img alt="" class="HeaderIcon_Class" src="icon/Faq.PNG" />FAQ</button>
-            <button aria-label="Open settings" id="open" type="button"><img alt="" class="HeaderIcon_Class" src="icon/Setting (2).PNG" />Settings</button>
+            <button aria-label="Open settings" id="open" type="button"><img alt="" class="HeaderIcon_Class" src="icon/Setting (2).PNG" /> Settings</button>
         </div>
     </header>
     <div hidden="" id="modalBackdrop"></div>
@@ -1262,7 +1262,7 @@
                         <dl>
                             <dt>Related</dt>
                             <dd><a href="#/api/array">Array</a>, <a href="#/api/number">Number</a>, <a
-                                    href="#/api/rich-text">api/rich-text</a></dd>
+                                    href="#/api/rich-text">rich text</a></dd>
                             <dt>Other guides</dt>
                             <dd><a href="https://uniguidehub.com/docs" rel="noopener noreferrer"
                                     target="_blank">UniGuideHub</a> <span class="chip s-reported">Reported</span></dd>
@@ -4792,6 +4792,27 @@ else if (((Current Player).Player Camera.Current Camera.Camera.Horizontal Axis) 
 
                     <h3 data-route="api/ui-system/minimum-ui-object-size">Minimum UI Object Size</h3>
 
+                    <p>
+                        Based on testing, UNI enforces a minimum UI Object dimension
+                        of <code>25</code> on each axis.
+                    </p>
+
+                    <p>
+                        If the resulting size of either the X or Y axis falls below
+                        25, UNI automatically clamps that axis to 25.
+                    </p>
+
+                    <p>
+                        For example, if the resulting dimensions are
+                        <code>20 × 100</code>, UNI converts them to
+                        <code>25 × 100</code>.
+                    </p>
+
+                    <p>
+                        The effective minimum Scale depends on the base Size.
+                        For example, a Size of 500 requires a Scale of 0.05
+                        to produce a dimension of 25.
+                    </p>
                     <h2 data-route="api/ui-system/built-in-uis-default-ui-and-none-ui">Built-in UIs: Default UI and None
                         UI <span class="chip s-partial">Partial</span></h2>
                     <p>Uni has two built-in UIs. Both cannot be deleted and do not accept scripts or UI objects. A
@@ -4870,28 +4891,6 @@ else if (((Current Player).Player Camera.Current Camera.Camera.Horizontal Axis) 
                             before
                             switching players to Default UI or None UI.</p>
                     </div>
-
-                    <p>
-                        Based on testing, UNI enforces a minimum UI Object dimension
-                        of <code>25</code> on each axis.
-                    </p>
-
-                    <p>
-                        If the resulting size of either the X or Y axis falls below
-                        25, UNI automatically clamps that axis to 25.
-                    </p>
-
-                    <p>
-                        For example, if the resulting dimensions are
-                        <code>20 × 100</code>, UNI converts them to
-                        <code>25 × 100</code>.
-                    </p>
-
-                    <p>
-                        The effective minimum Scale depends on the base Size.
-                        For example, a Size of 500 requires a Scale of 0.05
-                        to produce a dimension of 25.
-                    </p>
                     <section aria-label="Page information" class="info">
                         <dl>
                             <dt>Status</dt>
@@ -8047,8 +8046,7 @@ else if (((Current Player).Player Camera.Current Camera.Camera.Horizontal Axis) 
             </section>
             <section class="footer-section">
                 <h2>Resources</h2>
-                <p>Resource in this docummentation commonly is from direct testing,observation,and other related
-                    documentation such as from</p>
+                <p>Resources in this documentation mostly come from direct testing, observation, and other related documentation, such as:</p>
                 <ul>
                     <li><a href="https://uniguidebook.notion.site/?v=63db51a65c11442e9679f579b429f23c"
                             rel="noopener noreferrer" target="_blank">Official UNI Documentation</a></li>
